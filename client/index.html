@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlitherClone</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a2e;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    canvas { display: block; }
+
+    /* ── Join screen ─────────────────────────────── */
+    #join-screen {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(10, 10, 46, 0.95);
+      z-index: 10;
+    }
+    #join-screen h1 {
+      font-size: 4rem; color: #2ECC40;
+      text-shadow: 0 0 30px rgba(46,204,64,.5);
+      margin-bottom: 1.5rem;
+    }
+    #join-screen input {
+      padding: 12px 24px; font-size: 1.2rem;
+      border: 2px solid #2ECC40; border-radius: 8px;
+      background: rgba(255,255,255,0.05); color: #fff;
+      outline: none; width: 280px; text-align: center;
+      margin-bottom: 1rem;
+    }
+    #join-screen button {
+      padding: 12px 48px; font-size: 1.2rem;
+      border: none; border-radius: 8px; cursor: pointer;
+      background: #2ECC40; color: #0a0a2e; font-weight: bold;
+      transition: transform .1s;
+    }
+    #join-screen button:hover { transform: scale(1.05); }
+
+    /* ── Death overlay ───────────────────────────── */
+    #death-screen {
+      position: fixed; inset: 0;
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(10, 10, 46, 0.9);
+      z-index: 10;
+    }
+    #death-screen h2 { font-size: 3rem; color: #FF4136; margin-bottom: .5rem; }
+    #death-screen p  { font-size: 1.4rem; color: #ccc; margin-bottom: 1.5rem; }
+    #death-screen button {
+      padding: 12px 48px; font-size: 1.2rem;
+      border: none; border-radius: 8px; cursor: pointer;
+      background: #FF851B; color: #fff; font-weight: bold;
+    }
+
+    /* ── HUD ──────────────────────────────────────── */
+    #hud {
+      position: fixed; top: 12px; left: 12px;
+      color: #fff; font-size: 1rem; z-index: 5;
+      pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,.6);
+    }
+    #leaderboard {
+      position: fixed; top: 12px; right: 12px;
+      color: #fff; font-size: .9rem; z-index: 5;
+      pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,.6);
+      background: rgba(0,0,0,.3); padding: 10px 14px;
+      border-radius: 8px;
+    }
+    #leaderboard h3 { margin-bottom: 6px; font-size: 1rem; }
+    #minimap {
+      position: fixed; bottom: 12px; right: 12px;
+      border: 2px solid rgba(255,255,255,.2);
+      border-radius: 6px; z-index: 5;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Join screen -->
+  <div id="join-screen">
+    <h1>SlitherClone</h1>
+    <input id="name-input" type="text" placeholder="Enter your name" maxlength="16" />
+    <button id="play-btn">Play</button>
+  </div>
+
+  <!-- Death screen -->
+  <div id="death-screen">
+    <h2>You Died!</h2>
+    <p>Score: <span id="death-score">0</span></p>
+    <button id="respawn-btn">Play Again</button>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div>Score: <span id="score">0</span></div>
+    <div>Length: <span id="length">0</span></div>
+  </div>
+  <div id="leaderboard"><h3>Leaderboard</h3><div id="lb-list"></div></div>
+
+  <!-- Canvases -->
+  <canvas id="game"></canvas>
+  <canvas id="minimap" width="160" height="160"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
